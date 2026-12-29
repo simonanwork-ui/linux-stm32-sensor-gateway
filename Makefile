@@ -13,3 +13,15 @@ logger: main.c
 
 clean:
 	rm -f gateway logger unit
+
+.PHONY: test sanitize
+unit: unit.c $(COMMON) gateway.h
+	$(CC) $(FLAGS) $(CFLAGS) unit.c $(COMMON) -o $@
+
+test: all unit
+	./unit
+	python3 integration.py
+
+sanitize:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="-O1 -g -fno-omit-frame-pointer -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all" test
