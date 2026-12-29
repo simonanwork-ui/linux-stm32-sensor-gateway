@@ -1,0 +1,3 @@
+DATA:{"temp":32.0,"hum":60.0}
+DATA:{"temp":abc,"hum":60.0}
+DATA:{"temp":25.5,"hum":70.0}
