@@ -67,7 +67,7 @@ static bool parse(const char *p, Sample *out) {
         if (!p)
             return false;
     }
-    if (*p != '}' || *space(p + 1) || v[7] > 1 || v[8] > 1)
+    if (*p != '}' || *space(p + 1) || v[6] > 255 || v[7] > 1 || v[8] > 1)
         return false;
     *out = (Sample){0, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8]};
     return true;

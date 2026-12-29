@@ -58,3 +58,7 @@ dkms.conf
 /logger
 /data.csv
 /build/
+
+/gateway
+/gateway.csv
+/unit
