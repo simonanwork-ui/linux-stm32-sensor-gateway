@@ -188,13 +188,32 @@ Tested source revision: `8793f05400666fa2f9f0e83f6a504a341092fde5`.
 
 The live WSL2 test ran for approximately 70 seconds; MCU tick intervals were 999–1001 ms and all 70 DHT11 flags were valid. MPU6050 remained invalid (0/70), and its CSV angle fields were correctly blank. The Windows serial bridge demonstrates live STM32-to-Linux processing, not native Linux serial-device access. The 7,200-frame accelerated test ran in 15.85 seconds, not a two-hour soak.
 
+### Direct USB-UART on Ubuntu WSL2 — two-hour soak
+
+STM32F103C8T6 with DHT11 connected and MPU6050 intentionally disconnected. The CH340 USB-UART adapter was attached to WSL2 via USB/IP and opened directly by the C gateway as `/dev/ttyUSB0` (POSIX `termios`, 115200 8N1). Gateway source revision: `d613024c58fc16e9b44dfd78a0645096a1989469`. Build and unit/integration test passed again. A 15-second smoke test received 14 valid frames, ignoring 59 diagnostic lines, with zero malformed or dropped samples.
+
+| Two-hour result (30 Dec 2026) | Observed |
+| --- | ---: |
+| Run duration | 7,200 seconds |
+| Valid DATA frames / CSV rows | 7,103 / 7,103 |
+| NDJSON messages per TCP client (two clients) | 7,103 each |
+| CSV and both TCP streams match | Yes, all fields in order |
+| Diagnostic lines ignored | 27,082 |
+| Malformed lines / internal queue drops | 21 / 0 |
+| MCU tick interval (min / p99 / max) | 996 / 1,001 / 3,001 ms |
+| DHT11 valid / MPU6050 valid | 7,103 / 0 |
+| Serial reconnects / TCP read errors | 0 / 0 |
+| Graceful shutdown (SIGTERM) | Exit 0 |
+
+**Result: direct serial operation and downstream data consistency verified; strict soak acceptance not met.** The gate required 7,198–7,202 valid frames, no malformed lines or drops, and maximum MCU tick gap at most 1,050 ms. The observed run had fewer valid frames, 21 malformed lines, and a maximum 3,001 ms gap. No internal queue drops were observed, but this does not prove zero UART loss. The origin of malformed lines and missing timing intervals remains to be isolated with a raw UART capture and firmware timing/diagnostic measurements. This WSL2 test does not establish performance on a standalone embedded Linux target, nor full dual-sensor validation.
+
 ### Hardware acceptance checklist
 
-- [ ] Run with the actual Linux serial device and verify a sustained stream.
-- [ ] Compare CSV and two TCP clients against the same sample ticks.
+- [x] Run with the actual Linux serial device in WSL2 and verify a sustained stream.
+- [x] Compare CSV and two TCP clients against the same sample ticks.
 - [ ] Verify sensor failure and recovery using validity flags.
 - [ ] Test MCU reset and adapter unplug/reconnect; record firmware SHA and hardware details.
-- [ ] Validate graceful shutdown and long-duration operation.
+- [ ] Resolve malformed lines and tick gaps; repeat two-hour soak for strict acceptance (graceful shutdown verified).
 
 ## Repository layout
 
