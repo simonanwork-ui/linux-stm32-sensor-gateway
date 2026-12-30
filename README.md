@@ -174,6 +174,20 @@ A second replay used the full [STM32 M1 UART capture](https://github.com/simonan
 
 These replays demonstrate protocol compatibility and downstream fault handling on recorded input, not a direct Linux USB-UART hardware test.
 
+### V1 main-branch retest (30 Dec 2026)
+
+Tested source revision: `8793f05400666fa2f9f0e83f6a504a341092fde5`.
+
+| Scenario | Observed result |
+| --- | --- |
+| Cloud Linux and Ubuntu WSL2: clean build, unit and PTY/TCP integration tests | PASS |
+| Cloud ASan/UBSan (leak detection disabled) | PASS |
+| Actual STM32 UART capture replayed through Linux PTY | 65/65 CSV rows and 65/65 messages for each of two TCP clients, 0 malformed or dropped |
+| Live physical STM32 → Windows COM5 (115200 8N1) → Ubuntu WSL2 Gateway stdin | 70/70 DATA frames, 266 diagnostic lines ignored, 0 malformed or dropped |
+| Accelerated synthetic PTY throughput test | 7,200/7,200 CSV rows and matching output on two TCP clients, 0 malformed or dropped |
+
+The live WSL2 test ran for approximately 70 seconds; MCU tick intervals were 999–1001 ms and all 70 DHT11 flags were valid. MPU6050 remained invalid (0/70), and its CSV angle fields were correctly blank. The Windows serial bridge demonstrates live STM32-to-Linux processing, not native Linux serial-device access. The 7,200-frame accelerated test ran in 15.85 seconds, not a two-hour soak.
+
 ### Hardware acceptance checklist
 
 - [ ] Run with the actual Linux serial device and verify a sustained stream.
