@@ -53,7 +53,7 @@ flowchart LR
 Requirements: GCC, Make and glibc. Tests also require Python 3, PTY support and loopback networking. No third-party JSON library is required.
 
 ```sh
-git clone -b gateway-v1 https://github.com/simonanwork-ui/linux-stm32-sensor-gateway.git
+git clone https://github.com/simonanwork-ui/linux-stm32-sensor-gateway.git
 cd linux-stm32-sensor-gateway
 make clean all
 ```
@@ -170,7 +170,9 @@ Captured through Windows COM5 at 115200 8N1 on 30 Dec 2026 (local time), then re
 | Invalid MPU6050 values mapped to blank/null | 15 / 15 |
 | Invalid DHT11 values mapped to blank/null | 1 / 15 |
 
-This demonstrates protocol compatibility and downstream fault handling on the recorded input, not a direct Linux USB-UART hardware test.
+A second replay used the full [STM32 M1 UART capture](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/e80e4e22ad1403947be894f0f963c73594706585/docs/m1-evidence/M1-idle-20261230-uart.log): 102 valid DATA frames, 503 diagnostic lines ignored, zero malformed or dropped samples, and 102 CSV rows matching the recorded tick values in order. See [M1 review](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/7806780015496d0db8284bbb1e67bb6cb32ea4f0/docs/M1-INDEPENDENT-REVIEW-VI.md).
+
+These replays demonstrate protocol compatibility and downstream fault handling on recorded input, not a direct Linux USB-UART hardware test.
 
 ### Hardware acceptance checklist
 
