@@ -132,7 +132,7 @@ The parser requires exactly nine unique keys in the incoming frame (order-indepe
 
 If a sensor validity flag is zero, the corresponding measurements are blank in CSV and `null` in NDJSON. Both flags are retained, and a valid frame remains a valid frame even when a sensor is unhealthy. `tick` can wrap after about 49.7 days; without sequence numbers or a CRC, exact loss or bit-error detection is not guaranteed. Host timestamps use CLOCK_REALTIME.
 
-Protocol reference: [STM32 telemetry implementation at 5c55a68](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/5c55a68da6be23152495b87cf5b78dce9decab66/Core/Src/main.c#L966-L978).
+Protocol reference: [STM32 V1 telemetry implementation](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/main/Core/Src/telemetry.c).
 
 ## Testing and validation
 
@@ -170,7 +170,7 @@ Captured through Windows COM5 at 115200 8N1 on 30 Dec 2026 (local time), then re
 | Invalid MPU6050 values mapped to blank/null | 15 / 15 |
 | Invalid DHT11 values mapped to blank/null | 1 / 15 |
 
-A second replay used the full [STM32 M1 UART capture](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/e80e4e22ad1403947be894f0f963c73594706585/docs/m1-evidence/M1-idle-20261230-uart.log): 102 valid DATA frames, 503 diagnostic lines ignored, zero malformed or dropped samples, and 102 CSV rows matching the recorded tick values in order. See [M1 review](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/7806780015496d0db8284bbb1e67bb6cb32ea4f0/docs/M1-INDEPENDENT-REVIEW-VI.md).
+A second replay used the full [STM32 M1 UART capture](https://github.com/simonanwork-ui/stm32-freertos-multisensor-monitor/blob/main/docs/m1-evidence/M1-idle-20261230-uart.log): 102 valid DATA frames, 503 diagnostic lines ignored, zero malformed or dropped samples, and 102 CSV rows matching the recorded tick values in order.
 
 These replays demonstrate protocol compatibility and downstream fault handling on recorded input, not a direct Linux USB-UART hardware test.
 
